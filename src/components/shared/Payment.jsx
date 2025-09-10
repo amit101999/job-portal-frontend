@@ -1,7 +1,9 @@
 import axios from "axios";
-import React from "react";
+import React, { useState } from "react";
+import SubscriptionPage from "./Subscription";
 
 const Payment = () => {
+  const [model, setModel] = useState(false);
   const handlePayment = async () => {
     const res = await axios.post(
       ` http://localhost:6500/api/v1/payment/checkout`,
@@ -33,11 +35,12 @@ const Payment = () => {
 
   return (
     <div>
+      {model && <SubscriptionPage close={setModel} />}
       <button
-        className="btn btn-primary  p-2 bg-gray-600"
-        onClick={handlePayment}
+        className="btn btn-primary p-2 bg-gray-600"
+        onClick={() => setModel(true)}
       >
-        Buy Subscription : 500$
+        Upgrade Plan
       </button>
     </div>
   );
