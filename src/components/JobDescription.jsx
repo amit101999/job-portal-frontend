@@ -50,7 +50,21 @@ const JobDescription = () => {
         }
         fetchSingleJob()
     }, [jobId, dispatch, user?._id])
-    console.log(singleJob.location)
+
+    // Show loading state while data is being fetched
+    if (!singleJob) {
+        return (
+            <>
+                <Navbar />
+                <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 dark:from-slate-900 dark:via-purple-900 dark:to-slate-800 py-8 px-4 flex items-center justify-center">
+                    <div className="text-center">
+                        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto"></div>
+                        <p className="mt-4 text-slate-600 dark:text-slate-400">Loading job details...</p>
+                    </div>
+                </div>
+            </>
+        )
+    }
 
     return (
         <>

@@ -15,9 +15,14 @@ const Jobs = () => {
     useEffect(() => {
         if (searchedQuery) {
             const filteredJobs = allJobs.filter((job) => {
-                return job?.title?.toLowerCase().includes(searchedQuery.toLowerCase())
-                    // || job?.description?.toLowerCase().includes(searchedQuery.toLowerCase())
-                    || job?.location?.toLowerCase().includes(searchedQuery.toLowerCase())
+                // Check if the search query matches any of these fields
+                const matchesTitle = job?.title?.toLowerCase().includes(searchedQuery.toLowerCase())
+                const matchesLocation = job?.location?.toLowerCase().includes(searchedQuery.toLowerCase())
+                const matchesJobType = job?.jobType?.toLowerCase().includes(searchedQuery.toLowerCase())
+                const matchesSalary = job?.salary?.toLowerCase().includes(searchedQuery.toLowerCase())
+                const matchesDescription = job?.description?.toLowerCase().includes(searchedQuery.toLowerCase())
+                
+                return matchesTitle || matchesLocation || matchesJobType || matchesSalary || matchesDescription
             })
             setFilterJobs(filteredJobs)
         } else {

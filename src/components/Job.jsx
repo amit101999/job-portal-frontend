@@ -9,12 +9,10 @@ import {
   Clock,
   ExternalLink,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const Job = ({ job, similarity }) => {
-  // Mock navigate function for demonstration
-  const navigate = (path) => {
-    console.log(`Navigating to: ${path}`);
-  };
+  const navigate = useNavigate();
 
   const daysAgoFunction = () => {
     const currentDate = new Date().getDate();

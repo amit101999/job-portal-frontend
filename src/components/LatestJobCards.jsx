@@ -1,11 +1,9 @@
 import React from 'react'
 import { Building2, MapPin, Users, DollarSign, Briefcase, ArrowRight } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 
 const LatestJobCards = ({ job }) => {
-    // Mock navigate function for demonstration
-    const navigate = (path) => {
-        console.log(`Navigating to: ${path}`)
-    }
+    const navigate = useNavigate()
 
     return (
         <div

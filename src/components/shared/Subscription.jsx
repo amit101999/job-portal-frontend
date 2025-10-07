@@ -10,18 +10,19 @@ const SubscriptionPage = ({ close }) => {
         {},
         { withCredentials: true }
       );
-      const orderData = res.data;
+      const orderData = res.data.order;
       console.log("order data is : ", orderData);
 
+      console.log(res);
       var options = {
-        key: "YOUR_KEY_ID",
-        amount: "50000",
+        key: "rzp_test_RDWK5lu2pHRzC4",
+        amount: orderData.amount,
         currency: "INR",
         name: "Acme Corp",
         description: "Test Transaction",
         image: "https://example.com/your_logo",
         order_id: orderData.id,
-        callback_url: `http://localhost:5173/api/v1/payment/success`,
+        callback_url: `http://localhost:6500/api/v1/payment/verifyPayment`,
         prefill: {
           email: "amitthakur10sep@gmail.com",
           contact: "+918630912968",

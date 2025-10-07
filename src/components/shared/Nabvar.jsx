@@ -77,7 +77,7 @@ const Navbar = () => {
                                 <li>
                                     <a href="/browse" className="flex items-center gap-2 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors duration-200">
                                         <Search className="w-4 h-4" />
-                                        Browse
+                                        Recommended Jobs
                                     </a>
                                 </li>
                             </>

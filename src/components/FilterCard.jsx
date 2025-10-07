@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react'
+import { useDispatch } from 'react-redux'
+import { setSearchedQuery } from '@/redux/jobSlice'
 
 const filterData = [
     {
@@ -17,43 +19,37 @@ const filterData = [
 
 const FilterCard = () => {
     const [selectedValue, setSelectedValue] = useState("")
-    
-    // Mock dispatch function for demonstration
-    const dispatch = (action) => {
-        console.log('Dispatching action:', action)
-    }
-
-    console.log(selectedValue)
+    const dispatch = useDispatch()
 
     const changeHandler = (value) => {
         setSelectedValue(value)
     }
 
     useEffect(() => {
-        dispatch({ type: 'setSearchedQuery', payload: selectedValue })
-    }, [selectedValue])
+        dispatch(setSearchedQuery(selectedValue))
+    }, [selectedValue, dispatch])
 
     return (
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-2">
             {/* Header */}
-            <div className="mb-6">
+            <div className="mb-2">
                 <h1 className="text-lg font-semibold text-gray-900 dark:text-white">
                     Filter Jobs
                 </h1>
-                <div className="mt-2 h-px bg-gray-200 dark:bg-gray-700"></div>
+                <div className="mt-1 h-px bg-gray-200 dark:bg-gray-700"></div>
             </div>
 
             {/* Filter Options */}
-            <div className="space-y-6">
+            <div className="space-y-2">
                 {filterData.map((item, index) => (
-                    <div key={index} className="space-y-3">
+                    <div key={index} className="space-y-1">
                         {/* Filter Category Header */}
                         <h2 className="text-sm font-medium text-gray-600 dark:text-gray-400 uppercase tracking-wide">
                             {item.filterType}
                         </h2>
 
                         {/* Filter Options */}
-                        <div className="space-y-2">
+                        <div className="space-y-1">
                             {item.array.map((itemData, idx) => {
                                 const itemId = `r${index}-${idx}`
                                 const isSelected = selectedValue === itemData
